@@ -31,3 +31,14 @@
   outline: var(--nds-stroke-focus) solid var(--nds-focus-ring);
   outline-offset: calc(var(--nds-stroke-focus) * -1);
 }
+
+/* Movimento (Material 3, esquema expressivo; tokens em styles/motion.css) */
+.nds-segmented__option {
+  transition:
+    background-color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast),
+    color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast),
+    transform var(--nds-motion-spatial-fast-duration) var(--nds-motion-spatial-fast);
+}
+.nds-segmented__option:active {
+  transform: scale(0.95);
+}

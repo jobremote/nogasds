@@ -93,3 +93,26 @@
     padding: var(--nds-space-inset-lg) var(--nds-space-inset-md);
   }
 }
+
+/* Movimento (Material 3, esquema expressivo; tokens em styles/motion.css) */
+.nds-menu__trigger,
+.nds-menu__option {
+  transition: background-color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast),
+    color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast);
+}
+.nds-menu__list {
+  transform-origin: top right;
+  animation:
+    nds-fade-in var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast),
+    nds-pop-in var(--nds-motion-spatial-fast-duration) var(--nds-motion-spatial-fast);
+}
+.nds-menu__list--start {
+  transform-origin: top left;
+}
+@media (max-width: 640px) {
+  .nds-menu__list {
+    animation:
+    nds-fade-in var(--nds-motion-effects-default-duration) var(--nds-motion-effects-default),
+    nds-sheet-in var(--nds-motion-spatial-default-duration) var(--nds-motion-spatial-default);
+  }
+}

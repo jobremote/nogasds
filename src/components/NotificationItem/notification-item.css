@@ -57,3 +57,8 @@ a.nds-notification:focus-visible {
   border-radius: var(--nds-radius-round);
   background: var(--nds-link);
 }
+
+/* Movimento (Material 3, esquema expressivo; tokens em styles/motion.css) */
+.nds-notification {
+  transition: background-color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast);
+}

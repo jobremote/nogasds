@@ -32,3 +32,11 @@
   height: 100%;
   object-fit: cover;
 }
+
+/* Movimento (Material 3, esquema expressivo; tokens em styles/motion.css) */
+.nds-thumbnail__image {
+  transition: transform var(--nds-motion-spatial-default-duration) var(--nds-motion-spatial-default);
+}
+.nds-thumbnail__open:hover .nds-thumbnail__image {
+  transform: scale(1.03);
+}

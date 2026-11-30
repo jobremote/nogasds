@@ -27,3 +27,9 @@
   color: var(--nds-text-disabled);
   cursor: not-allowed;
 }
+
+/* Movimento (Material 3, esquema expressivo; tokens em styles/motion.css) */
+.nds-link {
+  transition: color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast),
+    text-decoration-color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast);
+}

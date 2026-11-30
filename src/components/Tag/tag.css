@@ -119,3 +119,15 @@
   border-color: var(--nds-border-subtle);
   background: var(--nds-surface-raised);
 }
+
+/* Movimento (Material 3, esquema expressivo; tokens em styles/motion.css) */
+.nds-tag {
+  transition:
+    background-color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast),
+    border-color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast),
+    color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast),
+    transform var(--nds-motion-spatial-fast-duration) var(--nds-motion-spatial-fast);
+}
+button.nds-tag:active:not(:disabled) {
+  transform: scale(0.95);
+}

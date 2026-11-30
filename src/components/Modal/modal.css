@@ -67,3 +67,20 @@
     padding: var(--nds-space-inset-lg);
   }
 }
+
+/* Movimento (Material 3, esquema expressivo; tokens em styles/motion.css) */
+.nds-modal[open] {
+  animation:
+    nds-fade-in var(--nds-motion-effects-default-duration) var(--nds-motion-effects-default),
+    nds-rise-in var(--nds-motion-spatial-default-duration) var(--nds-motion-spatial-default);
+}
+.nds-modal[open]::backdrop {
+  animation: nds-fade-in var(--nds-motion-effects-default-duration) var(--nds-motion-effects-default);
+}
+@media (max-width: 640px) {
+  .nds-modal[open] {
+    animation:
+    nds-fade-in var(--nds-motion-effects-default-duration) var(--nds-motion-effects-default),
+    nds-sheet-in var(--nds-motion-spatial-default-duration) var(--nds-motion-spatial-default);
+  }
+}

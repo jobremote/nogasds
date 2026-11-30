@@ -25,3 +25,8 @@
   font: var(--nds-type-label);
   letter-spacing: var(--nds-type-label-tracking);
 }
+
+/* Movimento (Material 3, esquema expressivo; tokens em styles/motion.css) */
+.nds-spoiler__content {
+  transition: filter var(--nds-motion-effects-slow-duration) var(--nds-motion-effects-slow);
+}

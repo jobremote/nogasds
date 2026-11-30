@@ -1,0 +1,50 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { MotionTokens } from './blocks';
+
+<Meta title="Fundamentos/Movimento" />
+
+# Movimento
+
+O NogasDS segue o **sistema de física de movimento do Material Design 3** (m3.material.io/styles/motion, lido em
+30/11/2026). O Material trocou o par "curva + duração" por **molas**; na web, ele recomenda usar curvas que imitam
+essas molas. Os tokens abaixo são os valores dessa tabela de conversão do Material.
+
+## Tipos
+
+- **spatial**: tudo o que **se move** (posição, escala, rotação, tamanho). Passa um pouco do ponto e volta, como uma mola.
+- **effects**: **cor e opacidade**. Nunca passa do ponto.
+
+Cada tipo tem três velocidades: **fast** (componentes pequenos), **default** (o que cobre parte da tela) e
+**slow** (tela inteira). Cada token tem a curva (`--nds-motion-spatial-fast`) e a duração
+(`--nds-motion-spatial-fast-duration`).
+
+<MotionTokens />
+
+## Esquemas
+
+O padrão é o **expressivo**, com bounce. Para o esquema **standard** do Material (quase sem bounce, mais funcional),
+use `data-motion="standard"` em qualquer ancestral. Os tokens são os mesmos; só os valores mudam.
+
+## Menos movimento
+
+Quando o sistema pede **menos movimento** (`prefers-reduced-motion`), as durações **spatial** viram 0: nada se
+desloca nem quica. Cor e opacidade continuam, porque não causam desconforto.
+
+## Onde já está
+
+| Componente | Movimento |
+|---|---|
+| Button, IconButton, Tag, SegmentedControl, TabBar | Cor no hover (effects fast) e leve encolhida ao pressionar (spatial fast) |
+| Menu | Abre crescendo a partir do botão (spatial fast); no celular, sobe como folha (spatial default) |
+| Modal | Sobe e aparece (spatial e effects default); fundo escurece aos poucos; no celular, sobe como folha |
+| Toast | Sobe e aparece (spatial e effects default) |
+| Switch, Checkbox, Radio | A bolinha e a marcação entram com mola (spatial fast) |
+| Counter | Entra com mola, e de novo a cada número novo (spatial fast) |
+| SpoilerGuard | O desfoque sai aos poucos (effects slow) |
+| Tabs, Link, Card, NotificationItem, Thumbnail | Cor (effects); a miniatura cresce um pouco no hover (spatial default) |
+
+## Regras
+
+- Sempre use os tokens; nunca escreva duração ou curva na mão.
+- Movimento de **posição e tamanho** usa spatial; **cor e opacidade** usam effects.
+- Saídas não animam por enquanto (o componente some na hora).

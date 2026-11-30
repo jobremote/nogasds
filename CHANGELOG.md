@@ -2,6 +2,16 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento [semântico](https://semver.org/lang/pt-BR/).
 
+## [0.21.0] - 2026-11-30
+
+### Adicionado
+- **Movimento** (`styles/motion.css`, Figma: coleção **Motion** do Foundations, modos Expressivo e Standard): tokens do sistema de física de movimento do Material Design 3, em curvas para a web. `--nds-motion-{spatial|effects}-{fast|default|slow}` (curva) e `-duration`. Esquema padrão expressivo; `data-motion="standard"` troca o esquema. Com `prefers-reduced-motion`, o movimento de espaço termina na hora.
+- Página **Fundamentos/Movimento** no Storybook, com demonstração dos tokens.
+
+### Alterado
+- Movimento nos componentes: Button, IconButton, Tag, SegmentedControl e TabBar (cor no hover e encolhida ao pressionar); Menu e Modal (entrada; no celular, sobem como folha); Toast (entrada); Switch, Checkbox e Radio (mola na marcação); Counter (entra de novo a cada número); SpoilerGuard (desfoque sai aos poucos); Tabs, Link, Card, NotificationItem e Thumbnail.
+- `Switch`: a transição fixa de 120 ms deu lugar aos tokens.
+
 ## [0.20.0] - 2026-11-30
 
 ### Adicionado

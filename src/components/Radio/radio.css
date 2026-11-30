@@ -76,3 +76,12 @@
 .nds-radio--disabled .nds-radio__circle::after {
   background: var(--nds-text-disabled);
 }
+
+/* Movimento (Material 3, esquema expressivo; tokens em styles/motion.css) */
+.nds-radio__circle {
+  transition: border-color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast),
+    background-color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast);
+}
+.nds-radio__input:checked + .nds-radio__circle::after {
+  animation: nds-badge-in var(--nds-motion-spatial-fast-duration) var(--nds-motion-spatial-fast);
+}

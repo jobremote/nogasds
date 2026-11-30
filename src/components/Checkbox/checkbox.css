@@ -98,3 +98,12 @@
 .nds-checkbox__label .nds-link {
   padding: 0;
 }
+
+/* Movimento (Material 3, esquema expressivo; tokens em styles/motion.css) */
+.nds-checkbox__box {
+  transition: border-color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast),
+    background-color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast);
+}
+.nds-checkbox__input:checked + .nds-checkbox__box .nds-checkbox__mark {
+  animation: nds-pop-in var(--nds-motion-spatial-fast-duration) var(--nds-motion-spatial-fast);
+}

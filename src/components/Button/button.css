@@ -120,3 +120,15 @@
 .nds-button--outline:disabled {
   border-color: var(--nds-border-subtle);
 }
+
+/* Movimento (Material 3, esquema expressivo; tokens em styles/motion.css) */
+.nds-button {
+  transition:
+    background-color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast),
+    border-color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast),
+    color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast),
+    transform var(--nds-motion-spatial-fast-duration) var(--nds-motion-spatial-fast);
+}
+.nds-button:active:not(:disabled) {
+  transform: scale(0.96);
+}

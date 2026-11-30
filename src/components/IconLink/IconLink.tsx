@@ -40,7 +40,7 @@ export const IconLink = forwardRef<HTMLAnchorElement, IconLinkProps>(function Ic
       className={cx('nds-button', `nds-button--${variant}`, 'nds-icon-button', `nds-icon-button--${size}`, 'nds-icon-link', className)}
     >
       <Icon name={icon} size={size === 'md' ? 24 : 20} />
-      {badge ? <Counter className="nds-icon-link__badge" value={badge} aria-hidden="true" /> : null}
+      {badge ? <Counter key={badge} className="nds-icon-link__badge" value={badge} aria-hidden="true" /> : null}
     </LinkComponent>
   );
 });
