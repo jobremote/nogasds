@@ -18,13 +18,15 @@ export interface ItemCardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'
   rating?: number;
   /** Figma: Tags (booleano). Etiquetas do item, só de leitura, abaixo da nota. */
   tags?: ItemCardTag[];
+  /** Nome acessível da lista de etiquetas. Padrão: "Tags". */
+  tagsLabel?: string;
   /** Imagem em miniatura. Sem ela, mostra o espaço reservado. */
   thumbnail?: string;
 }
 
 /** Item compacto com miniatura, título, apoio e nota opcional (Figma: Card de jogo). */
 export const ItemCard = forwardRef<HTMLElement, ItemCardProps>(function ItemCard(
-  { title, detail, rating, tags, thumbnail, className, ...rest },
+  { title, detail, rating, tags, tagsLabel = 'Tags', thumbnail, className, ...rest },
   ref,
 ) {
   return (
@@ -42,7 +44,7 @@ export const ItemCard = forwardRef<HTMLElement, ItemCardProps>(function ItemCard
           </p>
         ) : null}
         {tags && tags.length > 0 ? (
-          <ul className="nds-item-card__tags" aria-label="Tags">
+          <ul className="nds-item-card__tags" aria-label={tagsLabel}>
             {tags.map((tag) => (
               <li key={tag.label} className={cx('nds-tag', 'nds-tag--static', `nds-tag--${tag.color ?? 'neutral'}`)}>
                 {tag.label}

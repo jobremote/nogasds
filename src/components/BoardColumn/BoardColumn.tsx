@@ -19,13 +19,15 @@ export interface BoardColumnProps extends Omit<HTMLAttributes<HTMLElement>, 'tit
    * Sem isso, a coluna cresce com o conteúdo.
    */
   maxHeight?: number | string;
+  /** Rodapé da coluna, depois dos itens (por exemplo, o link "Ver todos" quando a coluna mostra só parte dos itens). Figma: Estado = Com mais jogos. */
+  footer?: ReactNode;
   /** Nível do título (`h2`…`h6`). Padrão: `h3`. */
   headingLevel?: 2 | 3 | 4 | 5 | 6;
 }
 
 /** Coluna de um quadro kanban (Figma: Coluna do Game Shelf). */
 export const BoardColumn = forwardRef<HTMLElement, BoardColumnProps>(function BoardColumn(
-  { title, count, children, emptyMessage, action, maxHeight, headingLevel = 3, className, style, ...rest },
+  { title, count, children, emptyMessage, action, maxHeight, footer, headingLevel = 3, className, style, ...rest },
   ref,
 ) {
   const headingId = useId();
@@ -70,6 +72,7 @@ export const BoardColumn = forwardRef<HTMLElement, BoardColumnProps>(function Bo
       ) : emptyMessage ? (
         <p className="nds-board-column__empty">{emptyMessage}</p>
       ) : null}
+      {footer ? <div className="nds-board-column__footer">{footer}</div> : null}
     </section>
   );
 });

@@ -1,0 +1,16 @@
+.nds-counter {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--nds-radius-round);
+  background: var(--nds-status-danger-fg);
+  color: var(--nds-surface-base);
+  font: var(--nds-type-label-small);
+  font-size: 11px;
+  line-height: 18px;
+  white-space: nowrap;
+}

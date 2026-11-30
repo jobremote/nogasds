@@ -2,6 +2,20 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento [semântico](https://semver.org/lang/pt-BR/).
 
+## [0.20.0] - 2026-11-30
+
+### Adicionado
+- `Counter` (Figma: **Contador**): número de itens novos em destaque; acima de 99 mostra "99+". `label` dá o nome acessível.
+- `IconLink` (Figma: **Ícone com contador** no botão de ícone): link com cara de botão de ícone, com `badge` opcional, `current` e `linkComponent` para usar o link do framework.
+- `CoverCard` (Figma: **Card de capa**): item em grade com capa 3:4, título em até 2 linhas, apoio e nota.
+- `SegmentedControl` (Figma: **Seletor de visualização**): escolha entre poucas visualizações (grade e lista), com ícone opcional e setas do teclado.
+- `NotificationItem` (Figma: **Item de notificação**): avatar, frase, trecho, quando e estado não lida; com `href`, a linha inteira é link.
+
+### Alterado
+- `TabBar`: `badge` e `badgeLabel` por item (contador sobre o ícone) e `linkComponent` para os links.
+- `BoardColumn`: `footer` depois dos itens (Figma: Estado = Com mais jogos), para o link "Ver todos".
+- `ItemCard`: `tagsLabel` dá o nome acessível da lista de etiquetas (padrão "Tags").
+
 ## [0.19.0] - 2026-11-27
 
 ### Adicionado
