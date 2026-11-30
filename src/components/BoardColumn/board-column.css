@@ -65,3 +65,8 @@
   outline: var(--nds-stroke-focus) solid var(--nds-focus-ring);
   outline-offset: calc(var(--nds-stroke-focus) * -1);
 }
+
+.nds-board-column__footer {
+  display: flex;
+  flex: none;
+}

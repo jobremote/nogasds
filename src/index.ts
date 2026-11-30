@@ -55,3 +55,8 @@ export { TextField, type TextFieldProps } from './components/TextField/TextField
 export { Thumbnail, type ThumbnailProps } from './components/Thumbnail/Thumbnail';
 export { Toast, type ToastProps, type ToastVariant } from './components/Toast/Toast';
 export { MobileTopBar, TopBar, type TopBarProps } from './components/TopBar/TopBar';
+export { Counter, type CounterProps } from './components/Counter/Counter';
+export { CoverCard, type CoverCardProps } from './components/CoverCard/CoverCard';
+export { IconLink, type IconLinkProps } from './components/IconLink/IconLink';
+export { NotificationItem, type NotificationItemProps } from './components/NotificationItem/NotificationItem';
+export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from './components/SegmentedControl/SegmentedControl';

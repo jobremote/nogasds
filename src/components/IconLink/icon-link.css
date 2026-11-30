@@ -1,0 +1,9 @@
+.nds-icon-link {
+  position: relative;
+  text-decoration: none;
+}
+.nds-icon-link__badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+}

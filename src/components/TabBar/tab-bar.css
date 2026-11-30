@@ -34,3 +34,12 @@
   outline: var(--nds-stroke-focus) solid var(--nds-focus-ring);
   outline-offset: calc(var(--nds-stroke-focus) * -1);
 }
+.nds-tab-bar__icon {
+  position: relative;
+  display: inline-flex;
+}
+.nds-tab-bar__badge {
+  position: absolute;
+  top: -6px;
+  left: 12px;
+}
