@@ -36,7 +36,7 @@ export const TabBar = forwardRef<HTMLElement, TabBarProps>(function TabBar({ ite
           <>
             <span className="nds-tab-bar__icon">
               <Icon name={item.icon} size={24} />
-              {item.badge ? <Counter className="nds-tab-bar__badge" value={item.badge} label={item.badgeLabel} /> : null}
+              {item.badge ? <Counter key={item.badge} className="nds-tab-bar__badge" value={item.badge} label={item.badgeLabel} /> : null}
             </span>
             <span className="nds-tab-bar__label">{item.label}</span>
           </>

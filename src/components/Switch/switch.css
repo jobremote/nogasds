@@ -35,7 +35,6 @@
   /* O traço de 1 px ocupa parte do respiro de 4 px, como no Figma. */
   margin-left: -1px;
   background: var(--nds-text-secondary);
-  transition: transform 120ms ease-out;
 }
 
 .nds-switch__label {
@@ -85,4 +84,15 @@
 .nds-switch--disabled .nds-switch__thumb,
 .nds-switch--disabled .nds-switch__input:checked + .nds-switch__track .nds-switch__thumb {
   background: var(--nds-text-disabled);
+}
+
+/* Movimento (Material 3, esquema expressivo; tokens em styles/motion.css) */
+.nds-switch__track {
+  transition: background-color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast),
+    border-color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast);
+}
+.nds-switch__thumb {
+  transition:
+    transform var(--nds-motion-spatial-fast-duration) var(--nds-motion-spatial-fast),
+    background-color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast);
 }

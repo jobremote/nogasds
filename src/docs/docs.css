@@ -294,3 +294,63 @@
 .sbdocs-content .nds-text-label { font: var(--nds-type-label); letter-spacing: var(--nds-type-label-tracking); }
 .sbdocs-content .nds-text-label-small { font: var(--nds-type-label-small); letter-spacing: var(--nds-type-label-small-tracking); }
 .sbdocs-content .nds-text-overline { font: var(--nds-type-overline); letter-spacing: var(--nds-type-overline-tracking); text-transform: uppercase; }
+
+/* Movimento */
+.nds-doc-motion {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--nds-space-gap-md);
+}
+.nds-doc-motion__track {
+  position: relative;
+  display: block;
+  width: 160px;
+  height: 16px;
+  background: var(--nds-surface-sunken);
+}
+.nds-doc-motion__dot {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--nds-radius-round);
+  background: var(--nds-text-primary);
+  animation-fill-mode: both;
+}
+.nds-doc-motion__dot--spatial {
+  animation-name: nds-doc-move;
+}
+.nds-doc-motion__dot--effects {
+  animation-name: nds-doc-fade;
+}
+@keyframes nds-doc-move {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(132px);
+  }
+}
+@keyframes nds-doc-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.nds-doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--nds-type-small);
+  color: var(--nds-text-primary);
+}
+.nds-doc-table th,
+.nds-doc-table td {
+  padding: var(--nds-space-inset-sm) var(--nds-space-inset-md);
+  border-bottom: var(--nds-stroke-default) solid var(--nds-border-subtle);
+  text-align: left;
+  vertical-align: middle;
+}

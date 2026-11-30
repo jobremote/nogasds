@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Button } from '../components/Button/Button';
 import { colorGroups, colorTokenCount, dimensionTokens, typeStyles } from './tokens';
 import './docs.css';
@@ -187,6 +187,60 @@ export function ShapeDemo() {
           </figcaption>
         </figure>
       ))}
+    </div>
+  );
+}
+
+const motionTokens = [
+  { type: 'spatial', speed: 'fast', use: 'Componentes pequenos: botão pressionado, switch, marcação, contador' },
+  { type: 'spatial', speed: 'default', use: 'O que cobre parte da tela: menu, modal, aviso' },
+  { type: 'spatial', speed: 'slow', use: 'Tela inteira' },
+  { type: 'effects', speed: 'fast', use: 'Cor de hover e de seleção' },
+  { type: 'effects', speed: 'default', use: 'Opacidade de entrada de menu, modal e aviso' },
+  { type: 'effects', speed: 'slow', use: 'Revelar spoiler, troca de conteúdo grande' },
+] as const;
+
+/** Tabela dos tokens de movimento com uma bolinha que anda usando cada um (clique para repetir). */
+export function MotionTokens() {
+  const [run, setRun] = useState(0);
+  return (
+    <div className="nds-doc-motion">
+      <Button variant="outline" size="sm" onClick={() => setRun((value) => value + 1)}>
+        Repetir
+      </Button>
+      <table className="nds-doc-table">
+        <thead>
+          <tr>
+            <th>Token</th>
+            <th>Uso</th>
+            <th>Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          {motionTokens.map(({ type, speed, use }) => {
+            const name = `--nds-motion-${type}-${speed}`;
+            return (
+              <tr key={name}>
+                <td>
+                  <code>{name}</code>
+                  <br />
+                  <code>{`${name}-duration`}</code>
+                </td>
+                <td>{use}</td>
+                <td>
+                  <span className="nds-doc-motion__track">
+                    <span
+                      key={run}
+                      className={`nds-doc-motion__dot nds-doc-motion__dot--${type}`}
+                      style={{ animationTimingFunction: `var(${name})`, animationDuration: `var(${name}-duration)` }}
+                    />
+                  </span>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
     </div>
   );
 }

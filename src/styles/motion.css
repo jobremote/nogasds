@@ -1,0 +1,80 @@
+/*
+ * NogasDS · movimento
+ * Base: sistema de física de movimento do Material Design 3 (m3.material.io/styles/motion, lido em 30/11/2026).
+ * O Material usa molas; na web, a recomendação dele é usar curvas que imitam as molas ("Web: Convert springs to
+ * curves"). Os valores abaixo são os dessa tabela.
+ *
+ * Dois tipos:
+ * - spatial: o que se move na tela (posição, escala, rotação, tamanho). Passa um pouco do ponto e volta (bounce).
+ * - effects: cor e opacidade, sem passar do ponto.
+ * Três velocidades: fast (componentes pequenos: botões, switch), default (o que cobre parte da tela: menu, modal,
+ * aviso) e slow (tela inteira).
+ *
+ * Esquema padrão: expressivo. Para o esquema padrão do Material (quase sem bounce), use data-motion="standard" em
+ * qualquer ancestral.
+ */
+:root,
+[data-motion='expressive'] {
+  --nds-motion-spatial-fast: cubic-bezier(0.42, 1.67, 0.21, 0.9);
+  --nds-motion-spatial-fast-duration: 350ms;
+  --nds-motion-spatial-default: cubic-bezier(0.38, 1.21, 0.22, 1);
+  --nds-motion-spatial-default-duration: 500ms;
+  --nds-motion-spatial-slow: cubic-bezier(0.39, 1.29, 0.35, 0.98);
+  --nds-motion-spatial-slow-duration: 650ms;
+
+  --nds-motion-effects-fast: cubic-bezier(0.31, 0.94, 0.34, 1);
+  --nds-motion-effects-fast-duration: 150ms;
+  --nds-motion-effects-default: cubic-bezier(0.34, 0.8, 0.34, 1);
+  --nds-motion-effects-default-duration: 200ms;
+  --nds-motion-effects-slow: cubic-bezier(0.34, 0.88, 0.34, 1);
+  --nds-motion-effects-slow-duration: 300ms;
+}
+
+[data-motion='standard'] {
+  --nds-motion-spatial-fast: cubic-bezier(0.27, 1.06, 0.18, 1);
+  --nds-motion-spatial-fast-duration: 350ms;
+  --nds-motion-spatial-default: cubic-bezier(0.27, 1.06, 0.18, 1);
+  --nds-motion-spatial-default-duration: 500ms;
+  --nds-motion-spatial-slow: cubic-bezier(0.27, 1.06, 0.18, 1);
+  --nds-motion-spatial-slow-duration: 750ms;
+}
+
+/*
+ * Menos movimento: quem pediu isso no sistema não vê nada se deslocar nem quicar (as animações de espaço terminam na
+ * hora). Mudanças de cor e opacidade continuam, porque não causam desconforto.
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-motion] {
+    --nds-motion-spatial-fast-duration: 0ms;
+    --nds-motion-spatial-default-duration: 0ms;
+    --nds-motion-spatial-slow-duration: 0ms;
+  }
+}
+
+/* Entradas reutilizáveis (Modal, Menu, Toast, Counter). */
+@keyframes nds-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes nds-rise-in {
+  from {
+    transform: translateY(16px) scale(0.98);
+  }
+}
+@keyframes nds-pop-in {
+  from {
+    transform: scale(0.92);
+  }
+}
+@keyframes nds-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes nds-badge-in {
+  from {
+    transform: scale(0.4);
+  }
+}

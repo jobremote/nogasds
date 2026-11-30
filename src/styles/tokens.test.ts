@@ -47,3 +47,29 @@ describe('camadas de tokens', () => {
     ]);
   });
 });
+
+describe('movimento', () => {
+  it('motion.css define os 6 tokens (curva e duração) do Material 3', () => {
+    const css = readFileSync(join(process.cwd(), 'src', 'styles', 'motion.css'), 'utf8');
+    for (const type of ['spatial', 'effects'])
+      for (const speed of ['fast', 'default', 'slow']) {
+        expect(css).toContain(`--nds-motion-${type}-${speed}: cubic-bezier(`);
+        expect(css).toMatch(new RegExp(`--nds-motion-${type}-${speed}-duration: [0-9]+ms;`));
+      }
+    expect(css).toContain('prefers-reduced-motion: reduce');
+  });
+
+  it('nenhum componente escreve duração ou curva na mão', () => {
+    const src = join(process.cwd(), 'src', 'components');
+    const offenders = sources(src)
+      .filter((file) => file.endsWith('.css'))
+      .flatMap((file) =>
+        readFileSync(file, 'utf8')
+          .split('\n')
+          .map((line, i) => ({ file, line: i + 1, text: line }))
+          .filter(({ text }) => /\b\d+m?s\b|ease(-in|-out)?\b|cubic-bezier/.test(text) && /transition|animation/.test(text))
+          .map(({ file: f, line }) => `${f.slice(src.length + 1)}:${line}`),
+      );
+    expect(offenders).toEqual([]);
+  });
+});

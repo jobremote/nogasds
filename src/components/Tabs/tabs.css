@@ -53,3 +53,10 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Movimento (Material 3, esquema expressivo; tokens em styles/motion.css) */
+.nds-tabs__tab {
+  transition: color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast),
+    border-color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast),
+    background-color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast);
+}

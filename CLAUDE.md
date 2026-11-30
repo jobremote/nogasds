@@ -21,7 +21,7 @@ Pasta "NogasDS" no Figma:
 | Arquivo | Chave | Conteúdo |
 | --- | --- | --- |
 | Primitives | `TOvBQ2LciGTyOBWhOcDIxf` | cores (46) e Dimensions |
-| Foundations | `hp0rXAR5c4j4jjhLXc5230` | coleção Semantic (cores, modos Escuro e Claro), coleção Layout (espaço, raio, traço e tamanho, por alias do Dimensions) e 13 text styles |
+| Foundations | `hp0rXAR5c4j4jjhLXc5230` | coleção Semantic (cores, modos Escuro e Claro), coleção Layout (espaço, raio, traço e tamanho, por alias do Dimensions) e 13 text styles; coleção **Motion** (curva e duração do Material 3, modos Expressivo e Standard; CSS em `styles/motion.css`) |
 | Components | `S62S90kVvOdQo25zBvG2Gr` | componentes por página |
 | Icons | `hkfQRR9V1xoU2db1uVV9C8` | ícones Material Symbols `icon/<nome>` |
 

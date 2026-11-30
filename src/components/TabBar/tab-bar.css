@@ -43,3 +43,15 @@
   top: -6px;
   left: 12px;
 }
+
+/* Movimento (Material 3, esquema expressivo; tokens em styles/motion.css) */
+.nds-tab-bar__item {
+  transition: color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast),
+    background-color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast);
+}
+.nds-tab-bar__item:active .nds-tab-bar__icon {
+  transform: scale(0.9);
+}
+.nds-tab-bar__icon {
+  transition: transform var(--nds-motion-spatial-fast-duration) var(--nds-motion-spatial-fast);
+}

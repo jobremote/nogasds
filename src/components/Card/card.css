@@ -70,3 +70,9 @@
   letter-spacing: inherit;
   color: inherit;
 }
+
+/* Movimento (Material 3, esquema expressivo; tokens em styles/motion.css) */
+.nds-card {
+  transition: background-color var(--nds-motion-effects-default-duration) var(--nds-motion-effects-default),
+    border-color var(--nds-motion-effects-default-duration) var(--nds-motion-effects-default);
+}

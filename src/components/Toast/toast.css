@@ -58,3 +58,10 @@
   border-color: var(--nds-status-danger-border);
   color: var(--nds-status-danger-fg);
 }
+
+/* Movimento (Material 3, esquema expressivo; tokens em styles/motion.css) */
+.nds-toast {
+  animation:
+    nds-fade-in var(--nds-motion-effects-default-duration) var(--nds-motion-effects-default),
+    nds-rise-in var(--nds-motion-spatial-default-duration) var(--nds-motion-spatial-default);
+}
