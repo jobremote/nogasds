@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { cx } from '../cx';
 import { DatePicker, type DatePickerProps } from '../DatePicker/DatePicker';
-import { formatDate, parseDate } from '../DatePicker/dates';
+import { formatDate, maskDate, parseDate } from '../DatePicker/dates';
 import { Icon } from '../Icon/Icon';
 import { TextField, type TextFieldProps } from '../TextField/TextField';
 import './date-field.css';
@@ -16,7 +16,7 @@ export interface DateFieldProps
   /** Chamado com a data ao digitar uma data completa e válida (DD/MM/AAAA), ao escolher no calendário ou com `null` ao limpar. */
   onChange?: (date: Date | null) => void;
   /** Opções repassadas ao calendário. */
-  calendarProps?: Pick<DatePickerProps, 'locale' | 'isDateDisabled' | 'minDate' | 'maxDate' | 'today'>;
+  calendarProps?: Pick<DatePickerProps, 'locale' | 'isDateDisabled' | 'minDate' | 'maxDate' | 'today' | 'initialView' | 'initialFocus'>;
   /** Nome acessível do botão que abre o calendário. */
   openCalendarLabel?: string;
 }
@@ -85,12 +85,14 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(function D
         ref={ref}
         type="text"
         inputMode="numeric"
+        maxLength={10}
         autoComplete="off"
         placeholder={placeholder}
         disabled={disabled}
         value={text}
         onChange={(event) => {
-          const next = event.target.value;
+          // Máscara DD/MM/AAAA: as barras entram sozinhas; apagar uma barra apaga o dígito antes dela.
+          const next = maskDate(event.target.value, text);
           setText(next);
           const parsed = parseDate(next);
           if (parsed) commit(parsed);

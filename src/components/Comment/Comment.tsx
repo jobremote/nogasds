@@ -1,4 +1,5 @@
-import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, type ElementType, type HTMLAttributes, type ReactNode } from 'react';
+import { AvatarLink } from '../Avatar/AvatarLink';
 import { cx } from '../cx';
 import { Avatar, type AvatarProps } from '../Avatar/Avatar';
 import { Icon } from '../Icon/Icon';
@@ -23,6 +24,10 @@ export interface CommentProps extends Omit<HTMLAttributes<HTMLElement>, 'childre
   meta?: ReactNode;
   /** Propriedades do avatar do autor. O tamanho é sempre pequeno. */
   avatar?: Omit<AvatarProps, 'name' | 'size'>;
+  /** Perfil de quem publicou: o avatar vira link para ele (fora do Tab; o nome já é o mesmo link). */
+  authorHref?: string;
+  /** Componente do link do avatar (por exemplo, o `Link` do framework). Padrão: `a`. */
+  linkComponent?: ElementType;
   /** Figma: Tipo. `reply` recua o comentário (resposta de 1º nível). */
   reply?: boolean;
   /** Figma: Estado. Padrão: `default`. */
@@ -54,14 +59,16 @@ const defaultNotice: Record<'hidden' | 'deleted', string> = {
 };
 
 export const Comment = forwardRef<HTMLElement, CommentProps>(function Comment(
-  { author, authorLink, meta, avatar, reply = false, status = 'default', children, notice, likeCount, liked, onLike, likeLabel = 'Curtir', textAction, menu, className, ...rest },
+  { author, authorLink, authorHref, linkComponent, meta, avatar, reply = false, status = 'default', children, notice, likeCount, liked, onLike, likeLabel = 'Curtir', textAction, menu, className, ...rest },
   ref,
 ) {
   const placeholder = status === 'hidden' || status === 'deleted';
   const ownerView = status === 'hidden-owner';
   return (
     <article {...rest} ref={ref} className={cx('nds-comment', reply && 'nds-comment--reply', `nds-comment--${status}`, className)}>
-      <Avatar {...avatar} name={author} size="sm" />
+      <AvatarLink href={authorHref} linkComponent={linkComponent}>
+        <Avatar {...avatar} name={author} size="sm" />
+      </AvatarLink>
       <div className="nds-comment__content">
         <p className="nds-comment__author">
           <span className="nds-comment__name">{authorLink ?? author}</span>

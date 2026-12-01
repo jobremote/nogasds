@@ -95,6 +95,7 @@ Todos os tokens têm o prefixo `--nds-` e saem de `nogasds/styles.css`.
 - **Semantic** (mudam com o tema): `--nds-surface-base`, `--nds-text-primary`, `--nds-border-control`, `--nds-focus-ring`, `--nds-status-danger-fg` etc. O nome é o do Figma com `/` virando `-`.
 - **Dimensions**: `--nds-space-1…24` (4 a 96 px), `--nds-radius-none`, `--nds-radius-full`, `--nds-stroke-hairline`, `--nds-stroke-strong`, `--nds-layout-nav-height`.
 - **Tipografia**: para cada text style, `--nds-type-<nome>` (atalho `font`) e `--nds-type-<nome>-tracking`, mais as classes `.nds-text-<nome>`.
+- **Carregando:** `Skeleton` (texto, bloco, círculo) monta o esqueleto das telas enquanto os dados chegam.
 - **Movimento** (Material 3): `--nds-motion-{spatial|effects}-{fast|default|slow}` (curva) e o mesmo nome com `-duration`. **spatial** para posição e tamanho (com bounce), **effects** para cor e opacidade. Esquema expressivo por padrão; `data-motion="standard"` troca. Respeita `prefers-reduced-motion`. Ver Storybook, Fundamentos/Movimento.
 
 ```css

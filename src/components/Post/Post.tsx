@@ -1,4 +1,5 @@
-import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, type ElementType, type HTMLAttributes, type ReactNode } from 'react';
+import { AvatarLink } from '../Avatar/AvatarLink';
 import { cx } from '../cx';
 import { Avatar, type AvatarProps } from '../Avatar/Avatar';
 import { IconButton } from '../IconButton/IconButton';
@@ -14,6 +15,10 @@ export interface PostProps extends HTMLAttributes<HTMLElement> {
   meta?: ReactNode;
   /** Propriedades do avatar do autor. */
   avatar?: Omit<AvatarProps, 'name' | 'size'>;
+  /** Perfil de quem publicou: o avatar vira link para ele (fora do Tab; o nome já é o mesmo link). */
+  authorHref?: string;
+  /** Componente do link do avatar (por exemplo, o `Link` do framework). Padrão: `a`. */
+  linkComponent?: ElementType;
   /** Menu do post, normalmente `<IconButton icon="more-horiz" label="Mais opções" />`. */
   menu?: ReactNode;
   /** Selos do assunto, normalmente `<Badge>`s, **antes** do texto (logo abaixo do autor). */
@@ -31,13 +36,15 @@ export interface PostProps extends HTMLAttributes<HTMLElement> {
 }
 
 export const Post = forwardRef<HTMLElement, PostProps>(function Post(
-  { author, authorLink, meta, avatar, menu, tags, tagsAfter, children, media, actions, endActions, className, ...rest },
+  { author, authorLink, authorHref, linkComponent, meta, avatar, menu, tags, tagsAfter, children, media, actions, endActions, className, ...rest },
   ref,
 ) {
   return (
     <article {...rest} ref={ref} className={cx('nds-post', className)}>
       <header className="nds-post__header">
-        <Avatar {...avatar} name={author} size="md" />
+        <AvatarLink href={authorHref} linkComponent={linkComponent}>
+          <Avatar {...avatar} name={author} size="md" />
+        </AvatarLink>
         <div className="nds-post__author">
           <p className="nds-post__name">{authorLink ?? author}</p>
           {meta ? <p className="nds-post__meta">{meta}</p> : null}

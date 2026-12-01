@@ -75,3 +75,73 @@
   cursor: not-allowed;
   color: var(--nds-text-disabled);
 }
+
+/* Título que troca a vista (Dias → Meses → Anos) */
+.nds-date-picker__title--button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nds-space-gap-xs);
+  padding: var(--nds-space-inset-xs) var(--nds-space-inset-sm);
+  border: 0;
+  border-radius: var(--nds-radius-default);
+  background: transparent;
+  cursor: pointer;
+  text-transform: capitalize;
+  transition: background-color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast);
+}
+.nds-date-picker__title--button:hover {
+  background: var(--nds-action-subtle-bg);
+}
+.nds-date-picker__title--button:focus-visible {
+  outline: var(--nds-stroke-focus) solid var(--nds-focus-ring);
+  outline-offset: calc(var(--nds-stroke-focus) * -1);
+}
+.nds-date-picker__visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Vistas de meses e de anos: grade de 3 colunas, na largura da grade de dias */
+.nds-date-picker__cells {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--nds-space-gap-xs);
+  width: 280px;
+}
+.nds-date-picker__cell {
+  box-sizing: border-box;
+  height: 52px;
+  margin: 0;
+  padding: 0;
+  border: var(--nds-stroke-default) solid transparent;
+  border-radius: var(--nds-radius-default);
+  background: transparent;
+  color: var(--nds-text-primary);
+  cursor: pointer;
+  font: var(--nds-type-small);
+  letter-spacing: var(--nds-type-small-tracking);
+  transition: background-color var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast);
+}
+.nds-date-picker__cell:hover:not(:disabled) {
+  background: var(--nds-action-subtle-bg);
+}
+.nds-date-picker__cell--selected,
+.nds-date-picker__cell--selected:hover:not(:disabled) {
+  background: var(--nds-action-bg);
+  color: var(--nds-action-fg);
+}
+.nds-date-picker__cell:focus-visible {
+  outline: var(--nds-stroke-focus) solid var(--nds-focus-ring);
+  outline-offset: calc(var(--nds-stroke-focus) * -1);
+}
+.nds-date-picker__cell:disabled {
+  cursor: not-allowed;
+  color: var(--nds-text-disabled);
+}
+.nds-date-picker__body {
+  animation: nds-fade-in var(--nds-motion-effects-default-duration) var(--nds-motion-effects-default);
+}

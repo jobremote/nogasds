@@ -60,3 +60,5 @@ export { CoverCard, type CoverCardProps } from './components/CoverCard/CoverCard
 export { IconLink, type IconLinkProps } from './components/IconLink/IconLink';
 export { NotificationItem, type NotificationItemProps } from './components/NotificationItem/NotificationItem';
 export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from './components/SegmentedControl/SegmentedControl';
+export { Skeleton, type SkeletonProps, type SkeletonShape } from './components/Skeleton/Skeleton';
+export { type DatePickerView } from './components/DatePicker/DatePicker';

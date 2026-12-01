@@ -2,6 +2,18 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento [semântico](https://semver.org/lang/pt-BR/).
 
+## [0.22.0] - 2026-11-30
+
+### Adicionado
+- `Skeleton` (Figma: **Esqueleto**): espaço reservado enquanto o conteúdo carrega, nas formas texto, bloco e círculo. Pulsa devagar; fica parado com "reduzir movimento".
+- `DatePicker`: vistas de **meses** e **anos** (Figma: Seletor de data, Vista = Dias, Meses, Anos). O título vira botão e alterna Dias → Meses → Anos; escolher o ano leva aos meses, e o mês leva aos dias. Novas props: `initialView` e `initialFocus` (data ou função de "hoje"), além dos rótulos de navegação.
+- `Post`, `ActivityPost` e `Comment`: `authorHref` e `linkComponent` deixam o avatar clicável (leva ao perfil). O link fica fora do Tab e escondido do leitor de tela, porque o nome já é o mesmo link.
+- `maskDate` (interno): máscara DD/MM/AAAA.
+
+### Alterado
+- `DateField`: **máscara DD/MM/AAAA** enquanto digita (as barras entram sozinhas; apagar uma barra apaga o dígito antes dela); `calendarProps` aceita `initialView` e `initialFocus`.
+- `GroupedTags` e `Post`: nome de jogo longo não alarga mais o post; o `MediaTag` corta com reticências e mostra o nome completo no `title`. O título do jogo no `ActivityPost` vai até 2 linhas.
+
 ## [0.21.0] - 2026-11-30
 
 ### Adicionado

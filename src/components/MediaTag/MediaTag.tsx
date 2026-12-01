@@ -26,7 +26,9 @@ export const MediaTag = forwardRef<HTMLAnchorElement | HTMLSpanElement, MediaTag
       <span className="nds-media-tag__thumbnail" aria-hidden="true">
         {thumbnail ? <img src={thumbnail} alt="" /> : null}
       </span>
-      <span className="nds-media-tag__label">{children}</span>
+      <span className="nds-media-tag__label" title={typeof children === 'string' ? children : undefined}>
+        {children}
+      </span>
     </>
   );
   if (href !== undefined) {

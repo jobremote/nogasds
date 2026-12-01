@@ -44,3 +44,26 @@ export function parseDate(text: string): Date | null {
     date.getFullYear() === Number(yyyy) && date.getMonth() === Number(mm) - 1 && date.getDate() === Number(dd);
   return valid ? date : null;
 }
+
+/**
+ * Máscara DD/MM/AAAA enquanto a pessoa digita: guarda só os dígitos (até 8) e põe as barras. A barra só aparece
+ * depois que o próximo dígito chega, então apagar com Backspace nunca "trava" nela. Se o que mudou foi só uma barra
+ * apagada (`previous` tinha os mesmos dígitos), apaga também o dígito antes dela.
+ */
+export function maskDate(input: string, previous = ''): string {
+  let digits = input.replace(/[^0-9]/g, '').slice(0, 8);
+  const before = previous.replace(/[^0-9]/g, '');
+  if (input.length < previous.length && digits === before) {
+    // Onde a barra saiu: tira o dígito logo antes dela.
+    let at = 0;
+    while (at < input.length && input[at] === previous[at]) at += 1;
+    // Barra no fim (não chega a aparecer, mas pode vir colada): só some, sem levar dígito.
+    if (at < input.length) {
+      const digitsBefore = previous.slice(0, at).replace(/[^0-9]/g, '').length;
+      digits = digits.slice(0, Math.max(0, digitsBefore - 1)) + digits.slice(digitsBefore);
+    }
+  }
+  if (digits.length <= 2) return digits;
+  if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+  return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+}

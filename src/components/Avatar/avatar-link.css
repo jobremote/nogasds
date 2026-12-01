@@ -1,0 +1,15 @@
+.nds-avatar-link {
+  display: inline-flex;
+  flex: none;
+  border-radius: var(--nds-radius-round);
+  text-decoration: none;
+  transition:
+    opacity var(--nds-motion-effects-fast-duration) var(--nds-motion-effects-fast),
+    transform var(--nds-motion-spatial-fast-duration) var(--nds-motion-spatial-fast);
+}
+.nds-avatar-link:hover {
+  opacity: 0.85;
+}
+.nds-avatar-link:active {
+  transform: scale(0.94);
+}
