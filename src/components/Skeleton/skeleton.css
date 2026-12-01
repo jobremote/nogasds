@@ -1,0 +1,31 @@
+.nds-skeleton {
+  display: block;
+  flex: none;
+  width: 100%;
+  border-radius: var(--nds-radius-default);
+  background: var(--nds-action-subtle-bg);
+  animation: nds-skeleton-pulse calc(var(--nds-motion-effects-slow-duration) * 5) var(--nds-motion-effects-slow) infinite alternate;
+}
+.nds-skeleton--text {
+  height: 12px;
+}
+.nds-skeleton--block {
+  height: 120px;
+}
+.nds-skeleton--circle {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--nds-radius-round);
+}
+
+@keyframes nds-skeleton-pulse {
+  to {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nds-skeleton {
+    animation: none;
+  }
+}

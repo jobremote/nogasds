@@ -94,3 +94,16 @@
   letter-spacing: var(--nds-type-label-small-tracking);
   color: var(--nds-text-primary);
 }
+
+/* Itens das marcas (antes e depois do texto) nunca alargam o post. */
+.nds-post,
+.nds-post__body {
+  min-width: 0;
+}
+.nds-post__tags > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.nds-post__body {
+  overflow-wrap: anywhere;
+}

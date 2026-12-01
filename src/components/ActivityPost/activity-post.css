@@ -101,3 +101,12 @@
   letter-spacing: var(--nds-type-small-tracking);
   color: var(--nds-text-secondary);
 }
+
+/* Nome longo do jogo: até 2 linhas, com reticências. */
+.nds-activity-game__title {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}

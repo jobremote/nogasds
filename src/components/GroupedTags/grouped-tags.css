@@ -11,3 +11,14 @@
   padding-top: var(--nds-space-inset-md);
   border-top: var(--nds-stroke-default) solid var(--nds-border-control);
 }
+
+/* Nome longo (C5, 30/11/2026): o bloco e cada item respeitam a largura do post e o nome corta com reticências. */
+.nds-grouped-tags {
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 100%;
+}
+.nds-grouped-tags__row > * {
+  min-width: 0;
+  max-width: 100%;
+}
