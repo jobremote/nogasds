@@ -1,4 +1,4 @@
-import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, type ElementType, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../cx';
 import { Avatar, type AvatarProps } from '../Avatar/Avatar';
 import './suggested-account.css';
@@ -17,10 +17,12 @@ export interface SuggestedAccountProps extends HTMLAttributes<HTMLDivElement> {
   href?: string;
   /** Nome acessível do link (padrão: o nome da conta). */
   linkLabel?: string;
+  /** Componente do link (por exemplo, o `Link` do framework). Padrão: `a`. */
+  linkComponent?: ElementType;
 }
 
 export const SuggestedAccount = forwardRef<HTMLDivElement, SuggestedAccountProps>(function SuggestedAccount(
-  { name, handle, avatar, action, href, linkLabel, className, ...rest },
+  { name, handle, avatar, action, href, linkLabel, linkComponent: LinkComponent = 'a', className, ...rest },
   ref,
 ) {
   const identity = (
@@ -35,9 +37,9 @@ export const SuggestedAccount = forwardRef<HTMLDivElement, SuggestedAccountProps
   return (
     <div {...rest} ref={ref} className={cx('nds-suggested-account', className)}>
       {href !== undefined ? (
-        <a className="nds-suggested-account__identity nds-suggested-account__identity--link" href={href} aria-label={linkLabel}>
+        <LinkComponent className="nds-suggested-account__identity nds-suggested-account__identity--link" href={href} aria-label={linkLabel}>
           {identity}
-        </a>
+        </LinkComponent>
       ) : (
         <div className="nds-suggested-account__identity">{identity}</div>
       )}

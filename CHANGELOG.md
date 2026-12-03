@@ -2,6 +2,14 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento [semântico](https://semver.org/lang/pt-BR/).
 
+## [0.23.0] - 2026-12-03
+
+### Adicionado
+- `SearchDropdown` (Figma: **Lista suspensa da busca**): campo de busca com a prévia dos resultados abaixo. Fecha com Esc, clique fora ou saída do foco; as setas andam entre o campo e os itens; `status` anuncia carregamento ou lista vazia.
+- `SearchSection` (Figma: **Seção de resultados**): bloco de resultados com título e rodapé, para a lista suspensa e para páginas de resultados.
+- `ResultItem`: `href`, `onSelect` e `linkComponent` tornam a capa e os textos um link ou botão, separado da ação.
+- `SuggestedAccount`: `linkComponent`.
+
 ## [0.22.0] - 2026-11-30
 
 ### Adicionado

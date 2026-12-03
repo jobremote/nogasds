@@ -41,6 +41,8 @@ export { Radio, type RadioProps } from './components/Radio/Radio';
 export { Rating, type RatingProps } from './components/Rating/Rating';
 export { ResultItem, type ResultItemProps } from './components/ResultItem/ResultItem';
 export { ScreenshotField, type ScreenshotFieldProps } from './components/ScreenshotField/ScreenshotField';
+export { SearchDropdown, type SearchDropdownProps } from './components/SearchDropdown/SearchDropdown';
+export { SearchSection, type SearchSectionProps } from './components/SearchSection/SearchSection';
 export { SearchField, type SearchFieldProps } from './components/SearchField/SearchField';
 export { Select, type SelectProps } from './components/Select/Select';
 export { SpoilerGuard, type SpoilerGuardProps } from './components/SpoilerGuard/SpoilerGuard';
