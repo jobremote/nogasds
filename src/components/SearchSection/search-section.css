@@ -1,0 +1,24 @@
+.nds-search-section {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--nds-space-gap-xs);
+  color: var(--nds-text-primary);
+}
+.nds-search-section__title {
+  margin: 0;
+  font: var(--nds-type-label);
+  letter-spacing: var(--nds-type-label-tracking);
+}
+.nds-search-section__items ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  gap: var(--nds-space-gap-sm);
+  list-style: none;
+}
+.nds-search-section__footer {
+  display: flex;
+  margin-top: var(--nds-space-gap-xs);
+}
