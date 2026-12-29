@@ -2,6 +2,14 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento [semântico](https://semver.org/lang/pt-BR/).
 
+## [0.24.0] - 2026-12-29
+
+### Adicionado
+- `Callout` (Figma: **Chamada**): convite em destaque com sobretítulo, título, descrição e uma ação.
+- `RankingItem` (Figma: **Linha de ranking**): item de lista ordenável com alça, posição, capa, texto e botões de subir e descer. O arrastar fica com o produto.
+- `CoverChoice` (Figma: **Escolha por capa**): opção grande com capa 3:4 e título de uma linha.
+- Ícone `drag-indicator`.
+
 ## [0.23.0] - 2026-12-03
 
 ### Adicionado

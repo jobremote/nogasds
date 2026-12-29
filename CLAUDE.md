@@ -81,6 +81,7 @@ npm run check       # lint + typecheck + testes + build (igual ao CI)
 - **Campo de código**: os estados cobrem só a primeira caixa em Foco; o código aplica o foco à caixa ativa. Não há desenho para colar/preenchimento parcial.
 - **Contorno** muda de altura entre os estados (46 px com borda, 44 px em foco no Figma); o código mantém a borda, então a altura não muda.
 - Ícones: só um subconjunto está exportado para o pacote.
+- **Linha de ranking:** o `icon/drag-indicator` foi criado no arquivo Icons, mas o componente no Figma usa uma cópia local do vetor até a biblioteca Icons ser publicada.
 - **Texto e marca de produto no Figma:** Top bar e Top bar mobile trazem a marca de um produto e a busca fala em "jogos e pessoas"; Tab bar tem a aba "Jogos"; Stat, Perfil, Conta sugerida, Anúncio, Criar post, Post e Combo box/Multilinha usam exemplos de um produto. No código tudo isso é slot ou texto genérico. Vale neutralizar os exemplos no Figma.
 - **Seletor de data:** o cabeçalho usa os glifos de texto ‹ e ›; o código usa os ícones `chevron-left` e `chevron-right`. Dias desabilitados aparecem só com a cor de texto desabilitado.
 - **Tag:** não há desenho de Foco nem de Desabilitado; o código usa o anel de foco padrão e as cores de desabilitado dos demais controles. **Avatar:** o estilo Imagem não tem foto de exemplo.
