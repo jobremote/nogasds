@@ -64,3 +64,6 @@ export { NotificationItem, type NotificationItemProps } from './components/Notif
 export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from './components/SegmentedControl/SegmentedControl';
 export { Skeleton, type SkeletonProps, type SkeletonShape } from './components/Skeleton/Skeleton';
 export { type DatePickerView } from './components/DatePicker/DatePicker';
+export { Callout, type CalloutProps } from './components/Callout/Callout';
+export { CoverChoice, type CoverChoiceProps } from './components/CoverChoice/CoverChoice';
+export { RankingItem, type RankingItemProps } from './components/RankingItem/RankingItem';
