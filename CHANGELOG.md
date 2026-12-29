@@ -2,6 +2,11 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento [semântico](https://semver.org/lang/pt-BR/).
 
+## [0.24.1] - 2026-12-29
+
+### Corrigido
+- `RankingItem`: título longo não espreme mais os botões (setas alinhadas entre as linhas); a alça ganhou área de toque maior e não rola a página.
+
 ## [0.24.0] - 2026-12-29
 
 ### Adicionado

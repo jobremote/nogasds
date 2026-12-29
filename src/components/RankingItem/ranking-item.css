@@ -14,12 +14,21 @@
 .nds-ranking-item--dragging {
   border-color: var(--nds-action-bg);
 }
+/* A alça é o alvo do arrastar: ocupa a altura da linha e não deixa o toque rolar a página. */
 .nds-ranking-item__handle {
   display: inline-flex;
+  flex: none;
+  align-self: stretch;
+  align-items: center;
+  padding-inline: var(--nds-space-gap-xs);
+  touch-action: none;
   color: var(--nds-text-muted);
   cursor: grab;
 }
 .nds-ranking-item__position {
+  flex: none;
+  min-width: 2ch;
+  text-align: center;
   font: var(--nds-type-title);
   letter-spacing: var(--nds-type-title-tracking);
 }
@@ -41,7 +50,7 @@
 }
 .nds-ranking-item__text {
   display: flex;
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-width: 0;
   flex-direction: column;
   gap: var(--nds-space-gap-xs);
@@ -60,4 +69,8 @@
   font: var(--nds-type-caption);
   letter-spacing: var(--nds-type-caption-tracking);
   color: var(--nds-text-muted);
+}
+/* Os botões nunca encolhem: título longo é cortado e as setas ficam alinhadas entre as linhas. */
+.nds-ranking-item > .nds-icon-button {
+  flex: none;
 }
